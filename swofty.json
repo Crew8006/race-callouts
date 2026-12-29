@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "crew8006.race-callouts",
+  "name": "Race Callouts",
+  "version": "1.1.0",
+  "author": "Crew8006",
+  "description": "Race HUD messages at half distance, on the final lap, for weather changes, safety cars and flags, fastest laps, close fights and teammate swaps.",
+  "license": "All rights reserved",
+  "icon": "icon.png",
+  "kind": [
+    "native"
+  ],
+  "category": "utility",
+  "compat": {
+    "game": "f1_25",
+    "launcher": ">=1.10.53"
+  },
+  "requires": [
+    {
+      "id": "swofty.core",
+      "version": ">=0.2.12"
+    }
+  ],
+  "experimental_features": [
+    "telemetry"
+  ],
+  "options": [
+    {
+      "id": "callout_halfway",
+      "type": "toggle",
+      "label": "Halfway callout",
+      "description": "Show a message when the race reaches half distance.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "callout_final_lap",
+      "type": "toggle",
+      "label": "Final lap callout",
+      "description": "Show a message when you start the last lap.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "callout_weather",
+      "type": "toggle",
+      "label": "Weather callout",
+      "description": "Show a message when the weather changes during the race.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "callout_safety_car",
+      "type": "toggle",
+      "label": "Safety car and flags",
+      "description": "Show a message for the safety car, virtual safety car, formation lap, green flag, yellow flag and red flag.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "callout_fastest_lap",
+      "type": "toggle",
+      "label": "Fastest lap callout",
+      "description": "Show a message when you set a new personal best or the fastest lap of the session.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "callout_gap",
+      "type": "toggle",
+      "label": "Close fight and teammate",
+      "description": "Show a message when the car ahead is within 1.5 seconds at the start of a lap, and when you pass your teammate or he passes you.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "quiet_mode",
+      "type": "toggle",
+      "label": "Quiet mode",
+      "description": "Keep only the important calls (safety car, flags, final lap). Other messages show only in the last three laps.",
+      "default": false,
+      "binds": "native"
+    },
+    {
+      "id": "toast_seconds",
+      "type": "slider",
+      "label": "Message time (seconds)",
+      "description": "How long each message stays on screen.",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "binds": "native"
+    },
+    {
+      "id": "lap_base",
+      "type": "choice",
+      "label": "Lap counter starts at",
+      "description": "If the halfway or final lap message appears a lap early or late, switch this.",
+      "values": [
+        {
+          "value": "one",
+          "label": "First lap is 1"
+        },
+        {
+          "value": "zero",
+          "label": "First lap is 0"
+        }
+      ],
+      "default": "one",
+      "binds": "native"
+    }
+  ],
+  "operations": {
+    "native": [
+      {
+        "dll": "native/race_callouts.dll"
+      }
+    ]
+  }
+}
